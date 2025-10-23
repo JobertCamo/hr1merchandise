@@ -1,15 +1,20 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Validation\Rule;
 use Livewire\Volt\Component;
+use Livewire\WithFileUploads;
+use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\File;
+use Illuminate\Support\Facades\Session;
 
 new class extends Component
 {
+    Use WithFileUploads;
+
     public string $name = '';
     public string $email = '';
+    public $profile;
 
     /**
      * Mount the component.
@@ -30,7 +35,12 @@ new class extends Component
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'profile' => ['nullable', File::types(['png', 'jpg', 'jpeg'])->max(1024)],
         ]);
+
+        if ($this->profile) {
+            $validated['profile'] = $this->profile->store('profiles', 'public');
+        }
 
         $user->fill($validated);
 
@@ -85,6 +95,8 @@ new class extends Component
             <x-text-input wire:model="email" id="email" name="email" type="email" class="mt-1 block w-full" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
+            
+
             @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! auth()->user()->hasVerifiedEmail())
                 <div>
                     <p class="text-sm mt-2 text-gray-800">
@@ -102,6 +114,11 @@ new class extends Component
                     @endif
                 </div>
             @endif
+        </div>
+        <div>
+            <x-input-label for="email" :value="__('Profile Picture')" />
+            <input wire:model="profile" id="profile" name="profile" type="file" class="mt-1 block w-full" >
+            <x-input-error class="mt-2" :messages="$errors->get('profile')" />
         </div>
 
         <div class="flex items-center gap-4">

@@ -63,8 +63,10 @@ class EvaluationController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Evaluation $evaluation)
     {
-        //
+        $evaluation->delete();
+
+        return redirect()->back()->with('success', 'Evaluation record has been removed successfully.');
     }
 }

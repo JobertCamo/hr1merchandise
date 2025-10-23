@@ -18,9 +18,17 @@
   <header class="bg-white shadow">
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
       <h1 class="text-2xl font-bold text-gray-800">Job Opportunities</h1>
-      <a href="/myAccount" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
-        My Applications
-      </a>
+      @auth
+        <a href="/myAccount" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+            My Applications
+        </a>
+      @endauth
+      @guest
+          <div class="flex justify-center items-center gap-5">
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+          </div>
+      @endguest
     </div>
   </header>
 

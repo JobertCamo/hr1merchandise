@@ -13,7 +13,7 @@ class OfferController extends Controller
     public function index()
     {
         $applicants = Application::with(['user', 'job'])
-                        ->where('status', ['Offered', 'Accepted'])
+                        ->whereIn('status', ['Offered', 'Accepted'])
                         ->latest()
                         ->paginate(10);
 

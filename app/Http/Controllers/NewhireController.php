@@ -10,8 +10,24 @@ class NewhireController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        // $newhires = Newhire::with('user')->latest()->paginate(10);
+        // return view('admin.applicants.employee-list', compact('newhires'));
+
+        
+        $query = Newhire::with(['user']);
+
+        // Apply filters dynamically
+        if ($request->filled('first_name')) {
+            $query->where('first_name', 'like', '%' . $request->first_name . '%');
+        }
+
+        $newhires = $query->paginate(10)->appends($request->query());
+
+        return view('admin.applicants.employee-list', compact('newhires'));
+
+        
         
     }
 

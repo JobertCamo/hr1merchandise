@@ -19,12 +19,14 @@
     <!-- Job Posting Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         @forelse ($jobs as $job)
-        <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group">
-            <h2 class="text-lg sm:text-xl font-semibold text-gray-800 mb-2 group-hover:text-green-600 transition">{{ $job->title }}</h2>
-            <p class="text-gray-600 text-sm sm:text-base mb-4">{{ Str::limit($job->description, 50) }}</p>
-            <div class="flex justify-between text-xs sm:text-sm text-gray-500 mb-4">
-                <span>{{ $job->applications->count() }}</span>
-                <span>{{ $job->created_at->format('M d, Y') }}</span>
+        <div class="bg-white flex flex-col justify-between p-4 sm:p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group">
+            <div>
+                <h2 class="text-lg sm:text-xl font-semibold text-gray-800 mb-2 group-hover:text-green-600 transition">{{ $job->title }}</h2>
+                <p class="text-gray-600 text-sm sm:text-base mb-4">{{ Str::limit($job->description, 50) }}</p>
+                <div class="flex justify-between text-xs sm:text-sm text-gray-500 mb-4">
+                    <span>{{ $job->applications->count() }}</span>
+                    <span>{{ $job->created_at->format('M d, Y') }}</span>
+                </div>
             </div>
             <div class="flex gap-5 relative" x-data="{dp: false, op: false}">
                 <button class="w-full bg-green-500 text-white py-2 text-sm sm:text-base rounded-lg hover:bg-green-600 transition shadow">
@@ -56,7 +58,7 @@
                                 x-transition:leave-end="opacity-0 scale-90">
 
                                 <h2 class="text-lg font-semibold text-gray-800 mb-4">Delete Confirmation</h2>
-                                <p class="text-gray-600 mb-6">Are you sure you want to delete this item? This action cannot be undone.</p>
+                                <p class="text-gray-600 mb-6">Are you sure? All Applicant applied to this job will be deleted</p>
 
                                 <div class="flex justify-end gap-3">
                                     <button @click="op = false" 

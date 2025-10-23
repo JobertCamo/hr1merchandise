@@ -81,6 +81,7 @@
             </div>
             <ul id="trainingDropdown" class="pl-8 mt-2 hidden">
                 {{-- <li><a href="learning.php" class="block px-4 py-2 hover:bg-gray-700 cursor-pointer">Learning Modules</a></li> --}}
+                <li><a href="/employee-list" class="block px-4 py-2 hover:bg-gray-700 cursor-pointer">New Employees</a></li>
                 <li><a href="/newhire/evaluation" class="block px-4 py-2 hover:bg-gray-700 cursor-pointer">Performance Tracking</a></li>
                 {{-- <li><a href="evaluation.php" class="block px-4 py-2 hover:bg-gray-700 cursor-pointer">Evaluation & Feedback</a></li> --}}
             </ul>
@@ -141,13 +142,13 @@
     <!-- Profile -->
     <div class="relative">
       <button id="profileHeaderBtn" class="flex items-center cursor-pointer">
-        <img src="" alt="Profile" class="h-8 w-8 rounded-full border-2 border-gray-300">
+        <img src="{{ asset('storage/'. Auth::user()->profile) }}" alt="Profile" class="h-8 w-8 rounded-full border-2 border-gray-300">
       </button>
       <div id="profileDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-50">
         <ul>
-          <li class="px-4 py-2 font-medium border-b border-gray-200 cursor-default">John Doe</li>
-          <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer">View Profile</li>
-          <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Settings</li>
+          <li class="px-4 py-2 font-medium border-b border-gray-200 cursor-default">{{ Auth::user()->name }}</li>
+          <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer"><a href="/profile">Setting</a></li>
+          {{-- <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Settings</li> --}}
           <livewire:layout.logout />
         </ul>
       </div>

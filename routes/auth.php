@@ -5,11 +5,15 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::middleware('guest')->group(function () {
-    Volt::route('register', 'pages.auth.register')
-        ->name('register');
+    // Route::view('/', 'welcome');
+    // Volt::route('register', 'pages.auth.register')
+    //     ->name('register');
+    Route::view('/register', 'register')->name('register');
 
-    Volt::route('login', 'pages.auth.login')
-        ->name('login');
+    // Volt::route('login', 'pages.auth.login')
+    //     ->name('login');
+
+    Route::view('/login', 'login')->name('login');
 
     Volt::route('forgot-password', 'pages.auth.forgot-password')
         ->name('password.request');

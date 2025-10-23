@@ -45,7 +45,7 @@ class ProfileDetailsController extends Controller
         }
         
         $profile = Auth::user()->profile()->create($validated);
-        return redirect('/jobs')->with('success', 'Welcome! Your details have been saved successfully.');
+        return redirect('/')->with('success', 'Welcome! Your details have been saved successfully.');
     }
 
     /**

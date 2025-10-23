@@ -43,7 +43,11 @@
                         </div>
                         <div class="flex justify-between items-center">
                             <span class="font-medium">
-                                {{ $application->status }}
+                                @if ($application->status === 'Offered')
+                                    <span>Job Offer</span>
+                                @else
+                                    <span>{{ $application->status }}</span>
+                                @endif
                             </span>
 
                             {{-- <button @click="job = {{ $application->job->toJson() }}; open = true" class="text-blue-600  hover:text-blue-700 transition">

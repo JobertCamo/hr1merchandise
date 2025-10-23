@@ -21,7 +21,7 @@ new class extends Component {
             'newhire_id' => $this->id,
             'rating' => $this->rating,
             'feedback' => $this->feedback,
-            'evaluator_name' => 'test user',
+            'evaluator_name' => Auth::user()->name,
         ]);
         
         $this->reset();

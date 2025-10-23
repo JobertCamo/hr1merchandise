@@ -14,7 +14,15 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="bg-slate-800 flex items-center justify-center min-h-screen p-4">
-        {{ $slot }}
+    <body class="">
+        <div class="grid lg:grid-cols-2">
+            <div class="hidden lg:flex bg-blue-600  lg:flex-col lg:justify-center lg:items-center ">
+                <div class="text-white text-2xl font-semibold">HR1 Merchandising Recruitment</div>
+                <p class="text-white text-lg">HR is looking for talented candidates to join our team. Join Us!</p>
+            </div>
+            <div>
+                {{ $slot }}
+            </div>
+        </div>
     </body>
 </html>

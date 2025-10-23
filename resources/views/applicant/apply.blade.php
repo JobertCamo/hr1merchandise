@@ -23,7 +23,7 @@
   <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Application Form</h2>
 
-  <form action="/apply/{{ $job->id }}" method="POST" class="bg-white shadow-md rounded-lg p-6 space-y-6">
+  <form action="/apply/{{ $job->id }}" method="POST" enctype="multipart/form-data" class="bg-white shadow-md rounded-lg p-6 space-y-6">
     @csrf
     <!-- Name -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -84,11 +84,22 @@
     </div>
 
     <!-- Resume -->
-    <div>
-      <label class="block text-sm font-medium text-gray-700 mb-1">Resume</label>
-      <input type="file" name="resume" {{ Auth::user()->profile()->first()->resume ?? '' }}" class="hidden w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-      <p class="mt-1 text-sm text-gray-500">Current Resume: <a href="{{ asset('storage/' . optional(Auth::user()->profile()->first())->resume) }}" class="text-blue-600 underline" target="_blank">View</a></p>
+
+    
+    
+    <div x-data="{ preview: null }">
+      <p class="mt-1 mb-1 text-sm text-gray-500">Upload New Resume</p>
+      <input x-on:change="preview = URL.createObjectURL($event.target.files[0])" type="file" name="resume" id="res" class="mb-2 w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        <template x-if="preview">
+          <iframe :src="preview" class="w-90 h-32 border rounded-lg"></iframe>
+        </template>
+        <template x-if="!preview">
+          <iframe class="w-90 h-32" src="{{ asset('storage/'. Auth::user()->profile()->first()->resume) }}" frameborder="0"></iframe>
+        </template>
+        <x-input-error :messages="$errors->get('resume')" class="mt-2" />
     </div>
+
+    
 
     <!-- Submit -->
     @php
@@ -101,7 +112,8 @@
             </button>
         {{-- </a> --}}
     @else
-        <span class="text-gray-500 font-medium">Already Applied</span>
+        <div class="w-full text-center px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-700 shadow-md transition font-medium">You Already Applied in this job</div>
+        <div class="text-center"><a href="/">Go back</a></div>
     @endif
   </form>
 </section>

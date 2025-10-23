@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('contact');
             $table->string('gender');
             $table->date('birthdate');
-            $table->date('status')->default('Active');
+            $table->string('status')->default('Active');
             $table->timestamps();
         });
     }

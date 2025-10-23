@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Job;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\File;
 
 class JobPostController extends Controller
 {
@@ -51,14 +52,21 @@ class JobPostController extends Controller
             'gender' => 'required',
             'birthdate' => 'required|string',
             'education' => 'required|string',
+            'resume' => ['nullable', File::types(['pdf'])],
         ]);
+
+        if($request->hasFile('resume')) {
+            $validated['resume'] = $request->file('resume')->store('resumes', 'public');
+        }
+        
         Auth::user()->profile()->updateOrCreate(
             [],        
             $validated
         );
+        
 
 
-        Auth::user()->applications()->create([
+        Auth::user()->applications()->updateOrCreate([
             'job_id' => $job->id,
             'first_name' => $validated['first_name'],
             'middle_name' => $validated['middle_name'] ?? null,
@@ -72,7 +80,7 @@ class JobPostController extends Controller
             'status' => 'Pending',
         ]);
 
-        return redirect('/jobs')->with('success', 'Your application has been submitted successfully.');        
+        return redirect('/')->with('success', 'Your application has been submitted successfully.');        
 
     }
 

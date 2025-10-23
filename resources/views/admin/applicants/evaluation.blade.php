@@ -20,21 +20,18 @@
             <!-- Interview Card -->
             @forelse ($evaluates as $evaluated)
             <div class="bg-white rounded-lg shadow-md p-5">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-lg font-semibold text-gray-800">{{ $evaluated->newhire->first_name . ' ' . $evaluated->newhire->last_name }}</h2>
-                <span class="bg-green-100 text-green-600 px-3 py-1 text-sm rounded-full">{{ $evaluated->rating }}</span>
-            </div>
-            <p class="text-gray-600 text-sm">Position: {{ $evaluated->newhire->position }}</p>
-            <p class="text-gray-600 text-sm">Evaluator: {{ $evaluated->evaluator_name }}</p>
-            <p class="text-gray-600 text-sm">Date: {{ $evaluated->created_at->format('M d, Y') }}</p>
-            <div class="mt-4 flex justify-between">
-                <a href="/applicant/profile/{{ $evaluated->id }}"><button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 transition">
-                View
-                </button></a>
-                <button @click=" selectedApplicant = {{ $evaluated->toJson() }}; showDelete = true" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition">
-                Cancel
-                </button>
-            </div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-semibold text-gray-800">{{ $evaluated->newhire->first_name . ' ' . $evaluated->newhire->last_name }}</h2>
+                    <span class="bg-green-100 text-green-600 px-3 py-1 text-sm rounded-full">{{ $evaluated->rating }}</span>
+                </div>
+                <p class="text-gray-600 text-sm">Position: {{ $evaluated->newhire->position }}</p>
+                <p class="text-gray-600 text-sm">Evaluator: {{ $evaluated->evaluator_name }}</p>
+                <p class="text-gray-600 text-sm">Date: {{ $evaluated->created_at->format('M d, Y') }}</p>
+                <div class="mt-4 flex justify-between">
+                    <button @click=" selectedApplicant = {{ $evaluated->toJson() }}; showDelete = true" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition">
+                    Remove
+                    </button>
+                </div>
             </div>
             @empty
                 
@@ -45,35 +42,19 @@
         {{-- Cancel Modal --}}
             <div x-show="showDelete" x-cloak class="fixed inset-0 flex items-center justify-center z-50 bg-black/20">
                 <div class="bg-white rounded-lg shadow-lg p-6 w-96">
-                    <h2 class="text-lg font-semibold mb-4">Offer Cancellation</h2>
-                    <p>Are you sure you want to cancel offer for
-                        <strong x-text="selectedApplicant.first_name + ' ' + selectedApplicant.last_name"></strong>?
-                    </p>
+                    <h2 class="text-lg font-semibold mb-4">Remove Evaluation</h2>
+                    <p>Are you sure you want remove this evaluation?</p>
                     <div class="flex justify-end gap-3 mt-4">
                         <button @click="showDelete = false" class="px-4 py-2 border rounded">Cancel</button>
 
-                        <form :action="`/applicants/offer/cancel/${selectedApplicant.id}`" method="POST">
+                        <form :action="`/applicants/evaluation/delete/${selectedApplicant.id}`" method="POST">
                             @csrf
-                            @method('PATCH')
+                            @method('DELETE')
                             <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Delete</button>
                         </form>
                     </div>
                 </div>
             </div>
-        
-        {{-- edit schedule --}}
-        <div>
-            <div x-show="showEdit"  x-cloak class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-                <div @click.away="showEdit = false" class="bg-white rounded-xl shadow-lg w-full max-w-md p-6 relative">
-                    <!-- Header -->
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Reschedule Interview</h2>
-
-                    <!-- Schedule Form -->
-                    <livewire:admin.reschedule-form/>
-                </div>
-            </div>
-        </div>
-        {{-- edit schedule --}}
         
         {{-- schedule modal --}}
         <livewire:admin.feedback-form />

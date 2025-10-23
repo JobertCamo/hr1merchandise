@@ -51,19 +51,21 @@
                                 <td class="py-3 px-4">{{ $applicant->job->title }}</td>
                                 <td class="py-3 px-4">{{ $applicant->status }}</td>
                                 <td class="py-3 px-4 text-center">
-                                    <div class="flex justify-center gap-3">
-                                        <!-- Edit Button -->
-                                        <button @click="selectedApplicant = {{ $applicant->toJson() }}; showEdit = true" 
-                                                class="text-blue-500 hover:text-blue-700 text-lg sm:text-xl">
-                                            <i class="bx bx-edit"></i>
-                                        </button>
+                                    @if ($applicant->status != 'Hired')
+                                        <div class="flex justify-center gap-3">
+                                            <!-- Edit Button -->
+                                            <button @click="selectedApplicant = {{ $applicant->toJson() }}; showEdit = true" 
+                                                    class="text-blue-500 hover:text-blue-700 text-lg sm:text-xl">
+                                                <i class="bx bx-edit"></i>
+                                            </button>
 
-                                        <!-- Delete Button -->
-                                        <button @click="selectedApplicant = {{ $applicant->toJson() }}; showDelete = true" 
-                                                class="text-red-500 hover:text-red-700 text-lg sm:text-xl">
-                                            <i class="bx bx-trash"></i>
-                                        </button>
-                                    </div>
+                                            <!-- Delete Button -->
+                                            <button @click="selectedApplicant = {{ $applicant->toJson() }}; showDelete = true" 
+                                                    class="text-red-500 hover:text-red-700 text-lg sm:text-xl">
+                                                <i class="bx bx-trash"></i>
+                                            </button>
+                                        </div>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

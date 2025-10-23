@@ -30,7 +30,7 @@
         <div class="px-4 py-3 hover:bg-gray-700 flex items-center justify-between space-x-3">
             <div class="flex items-center space-x-3">
                 <i class='bx bx-folder'></i>
-                <a href="/jobs">Available Jobs</a>
+                <a href="/">Available Jobs</a>
             </div>
         </div>
       
@@ -50,6 +50,13 @@
             </a>
         </div>
 
+        <div class="px-4 py-3 hover:bg-gray-700 flex items-center justify-between space-x-3">
+            <a href="/myEvaluations" class="flex items-center space-x-3">
+                <i class='bx bx-book-content'></i>
+                <span>My Evaluations</span>
+            </a>
+        </div>
+
 
    
 </ul>
@@ -59,11 +66,19 @@
         
        <header class="flex items-center justify-between bg-white p-4 shadow rounded-md">
   <!-- Left: Menu Toggle -->
+  @if (Request()->is('profile'))
+        @if (Auth::user()->role === 'applicant')
+            <a href="/myAccount">back</a>
+        @else
+            <a href="/dashboard">back</a>
+        @endif
+  @else
   <div class="flex items-center">
     <button id="toggleBtn" class="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
       <i class='bx bx-menu'></i>
     </button>
   </div>
+  @endif
 
   <!-- Center: Search -->
   <div class="flex-1 mx-4 max-w-full">
@@ -97,13 +112,13 @@
     <!-- Profile -->
     <div class="relative">
       <button id="profileHeaderBtn" class="flex items-center cursor-pointer">
-        <img src="" alt="Profile" class="h-8 w-8 rounded-full border-2 border-gray-300">
+        <img src="{{ asset('storage/'. Auth::user()->profile) }}" alt="Profile" class="h-8 w-8 rounded-full border-2 border-gray-300">
       </button>
       <div id="profileDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-50">
         <ul>
-          <li class="px-4 py-2 font-medium border-b border-gray-200 cursor-default">John Doe</li>
-          <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer">View Profile</li>
-          <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Settings</li>
+          <li class="px-4 py-2 font-medium border-b border-gray-200 cursor-default">{{ Auth::user()->name }}</li>
+          <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer"><a href="/profile">Setting</a></li>
+          {{-- <li class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Settings</li> --}}
           <livewire:layout.logout />
         </ul>
       </div>

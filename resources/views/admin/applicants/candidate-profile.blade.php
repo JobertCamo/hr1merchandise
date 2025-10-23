@@ -9,7 +9,7 @@
         <!-- Header -->
         <div class="bg-green-600 px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <h1 class="text-2xl sm:text-3xl font-bold text-white">Applicant Information</h1>
-        <a href="#" class="text-green-600 bg-white hover:bg-gray-100 px-4 py-2 rounded-lg font-medium text-center">
+        <a href="/applicants" class="text-green-600 bg-white hover:bg-gray-100 px-4 py-2 rounded-lg font-medium text-center">
             Back to List
         </a>
         </div>
@@ -95,9 +95,9 @@
             </button>
             </div>
         </section>
-        @if ($application->status != 'Hired')
+        @if ($application->status === 'Accepted')
             
-            <a href="/applicant/hire/{{ $application->id }}"><button class="w-full  sm:w-auto bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-lg text-sm transition">
+            <a href="/applicant/hire/{{ $application->id }}"><button class="w-full mt-5 sm:w-auto bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-lg text-sm transition">
                 Hire this Candidate
             </button></a>
         @endif

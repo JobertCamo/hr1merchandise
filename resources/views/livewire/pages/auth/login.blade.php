@@ -4,6 +4,7 @@ use App\Livewire\Forms\LoginForm;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use Coderflex\LaravelTurnstile\Facades\LaravelTurnstile;
 
 new #[Layout('layouts.guest')] class extends Component
 {
@@ -16,15 +17,20 @@ new #[Layout('layouts.guest')] class extends Component
     {
         $this->validate();
 
-        $this->form->authenticate();
+        $response = LaravelTurnstile::validate();
 
-        Session::regenerate();
+        if (! $response['success']) { 
 
-        if (Auth::user()->role === 'admin') {
-            $this->redirectIntended(default: route('admin-dashboard', absolute: false), navigate: true);
-        }else{
+          $this->form->authenticate();
 
-            $this->redirectIntended(default: route('applicant-dashboard', absolute: false), navigate: true);
+          Session::regenerate();
+
+          if (Auth::user()->role === 'admin') {
+              $this->redirectIntended(default: route('admin-dashboard', absolute: false), navigate: false);
+          }else{
+
+              $this->redirectIntended(default: route('applicant.dashboard', absolute: false), navigate: true);
+          }
         }
 
     }
@@ -32,10 +38,10 @@ new #[Layout('layouts.guest')] class extends Component
 
 
 
-<div class="bg-slate-800 flex items-center justify-center min-h-screen p-4">
+<div class="bg-slate-200 flex items-center justify-center min-h-screen p-4">
   <div class="bg-white shadow-2xl rounded-xl w-full max-w-md p-8">
     <!-- Brand -->
-    <h1 class="text-3xl font-bold text-center mb-6 text-slate-700">HR1-Merchandising</h1>
+    <h1 class="text-3xl font-bold text-center mb-6 text-slate-700">HR1 Merchandising</h1>
 
     <!-- Login Form -->
     <form wire:submit="login" class="space-y-5">
@@ -53,8 +59,19 @@ new #[Layout('layouts.guest')] class extends Component
             <x-input-error :messages="$errors->get('form.password')" class="mt-2" />
 
       </div>
+
+      <div class="flex justify-center items-center">
+        <x-turnstile-widget 
+            theme="dark"
+            language="en-US"
+            size="normal"
+            callback="callbackFunction"
+            errorCallback="errorCallbackFunction"
+        />
+      </div>
+
       <button type="submit"
-        class="w-full bg-slate-700 text-white p-3 rounded-lg hover:bg-slate-900 transition">
+        class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-slate-900 transition">
         Login
       </button>
     </form>
@@ -62,7 +79,7 @@ new #[Layout('layouts.guest')] class extends Component
     <!-- Register Link -->
     <p class="text-center text-slate-600 mt-6">
       Don't have an account? 
-      <a href="/register" class="text-slate-700 font-semibold hover:underline">Register</a>
+      <a href="/register" class="text-blue-600 font-semibold hover:underline">Register</a>
     </p>
   </div>
 </div>

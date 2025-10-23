@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application;
+use App\Models\Newhire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -52,7 +53,7 @@ class ApplicantDashboardController extends Controller
     {
         $applications = Auth::user()->applications()
             ->with('job')
-            ->whereIn('status', ['Offered', 'Accepted'])
+            ->whereIn('status', ['Offered', 'Accepted', 'Hired'])
             ->latest()
             ->paginate(10);
         return view('applicant.home.my-job-offers', compact('applications'));
@@ -66,6 +67,16 @@ class ApplicantDashboardController extends Controller
 
         return redirect('/myOffers')->with('success', 'Job offer has been accepted wait for next step.');
 
+    }
+
+    public function evaluations()
+    {
+        $newhires = Newhire::with('evaluations')
+                    ->where('user_id', Auth::id())
+                    ->latest()
+                    ->paginate(10);
+
+        return view('applicant.home.evaluation-list', compact('newhires'));
     }
     
     

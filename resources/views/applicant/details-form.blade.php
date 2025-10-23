@@ -84,11 +84,14 @@
     </div>
 
     <!-- Resume -->
-    <div>
+    <div x-data="{ preview: null }">
       <label class="block text-sm font-medium text-gray-700 mb-1">Resume</label>
-      <input type="file" name="resume" class="w-full @error('resume') border-red-500 placeholder-red-500 @enderror border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      <input x-on:change="preview = URL.createObjectURL($event.target.files[0])" type="file" name="resume" class="w-full @error('resume') border-red-500 placeholder-red-500 @enderror border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
       <x-input-error :messages="$errors->get('resume')" class="mt-2" />
       {{-- <p class="mt-1 text-sm text-gray-500">Current Resume: <a href="#" class="text-blue-600 underline">View</a></p> --}}
+      <template x-if="preview">
+          <iframe :src="preview" class="w-90 h-32 border rounded-lg"></iframe>
+      </template>
     </div>
 
     <!-- Submit -->
